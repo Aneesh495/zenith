@@ -9,13 +9,13 @@
  /_____\___|_| |_|_|_|\__|_| |_|
 ```
 
-> **A zero-dependency WebAssembly 2.0 virtual machine, stack execution engine, bytecode validator, WASI Preview 1 runtime, text compiler/assembler, disassembler, and interactive terminal debugger written from scratch in pure PHP 8.5.**
+> **A WebAssembly 2.0 virtual machine, stack execution engine, bytecode validator, WASI Preview 1 runtime, text compiler/assembler, disassembler, and interactive terminal debugger written from scratch in PHP 8.2 or newer.**
 
 ---
 
 ## Overview
 
-Zenith is a complete, self-contained implementation of the WebAssembly 2.0 (Wasm) and WASI Preview 1 specifications in pure PHP. It requires zero external extensions or third-party packages, operating entirely within standard user-space PHP using IEEE 754 bit manipulation, custom LEB128 stream codecs, recursive-descent S-expression parsing, formal bytecode validation, and an optimized interpreter engine capable of executing over 2.2 million Wasm opcodes per second.
+Zenith is a complete, self-contained implementation of the WebAssembly 2.0 (Wasm) and WASI Preview 1 specifications in pure PHP. It requires PHP’s GMP extension for 64-bit integer arithmetic, but no third-party runtime packages. It uses IEEE 754 bit manipulation, custom LEB128 stream codecs, recursive-descent S-expression parsing, formal bytecode validation, and an optimized interpreter engine capable of executing over 2.2 million Wasm opcodes per second.
 
 Zenith is designed from first principles:
 - **Full WebAssembly 2.0 Stack Machine**: Interprets ~200 instructions spanning 32-bit/64-bit integer ALUs, IEEE 754 floating-point operations, memory paging, dynamic function tables, indirect calls, and structured control flow.
@@ -256,7 +256,7 @@ Deep-dive architecture documentation is available in the `docs/` directory:
 
 ## Zero External Dependencies
 
-Zenith is intentionally engineered with zero runtime dependencies. It includes a built-in PSR-4 compliant autoloader in `src/autoload.php` that operates independently of Composer when deployed in standalone environments.
+Zenith requires PHP 8.2 or newer and the GMP extension (`php --ri gmp` checks whether it is enabled). Composer is not needed to run the CLI. It includes a built-in PSR-4 compliant autoloader in `src/autoload.php` that operates independently of Composer when deployed in standalone environments.
 
 ---
 

@@ -39,9 +39,12 @@ final class DebugCommand
 
         for ($i = 1; $i < count($args); $i++) {
             $arg = $args[$i];
-            if ($arg === '--invoke' && isset($args[$i + 1])) {
-                $invokeFunc = $args[$i + 1];
-                $i++;
+            if ($arg === '--invoke' || str_starts_with($arg, '--invoke=')) {
+                $invokeFunc = $arg === '--invoke' ? ($args[++$i] ?? '') : substr($arg, 9);
+                if ($invokeFunc === '') {
+                    ConsoleOutput::error('--invoke requires an exported function name.');
+                    return 1;
+                }
             } else {
                 $programArgs[] = $arg;
             }

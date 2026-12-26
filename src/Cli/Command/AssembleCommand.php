@@ -61,7 +61,11 @@ final class AssembleCommand
             }
 
             $binary = ModuleEncoder::encode($module);
-            file_put_contents($outputFile, $binary);
+            $written = @file_put_contents($outputFile, $binary);
+            if ($written === false || $written !== strlen($binary)) {
+                ConsoleOutput::error("Failed to write output file: {$outputFile}");
+                return 1;
+            }
 
             ConsoleOutput::success(sprintf(
                 'Successfully assembled %s -> %s (%d bytes)',
